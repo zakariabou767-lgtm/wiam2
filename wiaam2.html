@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Gift for Wiaam 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Georgia, serif;
+  background:
+    radial-gradient(circle at 20% 20%, #ffb5d0, transparent 35%),
+    radial-gradient(circle at 80% 80%, #c68bff, transparent 35%),
+    linear-gradient(135deg, #4a174b, #a43c78, #e78bb4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  padding: 25px 12px;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  color: white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.4); }
+}
+
+.container {
+  width: min(420px, 100%);
+  padding: 35px 23px;
+  text-align: center;
+  border: 1px solid #ffffff65;
+  border-radius: 30px;
+  background: linear-gradient(
+    145deg,
+    #ffffff30,
+    #ffffff0c
+  );
+  backdrop-filter: blur(15px);
+  box-shadow:
+    0 25px 70px #230b3d88,
+    inset 0 1px 15px #ffffff35;
+  position: relative;
+  z-index: 2;
+}
+
+.top {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #ffe0ee;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(28px, 8vw, 37px);
+  color: white;
+  text-shadow: 0 4px 15px #ff9cc8;
+}
+
+.subtitle {
+  margin-top: 12px;
+  color: #ffe0ef;
+  font-size: 15px;
+}
+
+.gift-scene {
+  height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 800px;
+  margin: 12px 0;
+}
+
+.gift {
+  position: relative;
+  width: 145px;
+  height: 125px;
+  transform-style: preserve-3d;
+  transition: 1s;
+}
+
+.gift-base {
+  position: absolute;
+  width: 145px;
+  height: 105px;
+  bottom: 0;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#b51d67,#f15a9c,#c42670);
+  box-shadow: 0 18px 25px #340d3c70;
+}
+
+.gift-base::before {
+  content: "";
+  position: absolute;
+  left: 57px;
+  width: 30px;
+  height: 100%;
+  background: linear-gradient(90deg,#ffe6a6,#fff1c9,#e9b55e);
+}
+
+.gift-lid {
+  position: absolute;
+  top: 8px;
+  left: -8px;
+  width: 161px;
+  height: 34px;
+  border-radius: 7px;
+  background: linear-gradient(90deg,#df3c88,#ff9bc6,#d42b78);
+  transform-origin: left bottom;
+  transition: 1s;
+  z-index: 3;
+  box-shadow: 0 8px 12px #4c1247;
+}
+
+.gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 65px;
+  width: 30px;
+  height: 100%;
+  background: #ffe8b0;
+}
+
+.ribbon {
+  position: absolute;
+  top: -27px;
+  left: 52px;
+  font-size: 48px;
+  z-index: 5;
+  transition: .8s;
+}
+
+.gift.open .gift-lid {
+  transform: rotate(-125deg) translateY(-30px);
+}
+
+.gift.open .ribbon {
+  transform: translateY(-100px) rotate(35deg);
+  opacity: 0;
+}
+
+.gift.open {
+  transform: translateY(15px) scale(.8);
+}
+
+.open-button {
+  border: none;
+  padding: 15px 28px;
+  border-radius: 50px;
+  background: linear-gradient(135deg,#ff9ac5,#ff4f94);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 8px 25px #ff4f9480;
+  transition: .3s;
+}
+
+.open-button:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 12px 30px #ff4f94aa;
+}
+
+.surprise {
+  display: none;
+  animation: appear 1.3s ease forwards;
+}
+
+.surprise.show {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.teddy {
+  font-size: 105px;
+  margin-top: -12px;
+  filter: drop-shadow(0 12px 10px #390e3866);
+  animation: teddy 2.5s infinite ease-in-out;
+}
+
+@keyframes teddy {
+  0%,100% { transform: rotate(-5deg) translateY(0); }
+  50% { transform: rotate(5deg) translateY(-10px); }
+}
+
+.rose {
+  font-size: 45px;
+  margin-top: -12px;
+  filter: drop-shadow(0 5px 8px #ff5279);
+}
+
+.message {
+  margin-top: 18px;
+  padding: 20px 13px;
+  border-radius: 20px;
+  background: #ffffff1c;
+  border: 1px solid #ffffff50;
+}
+
+.message h2 {
+  font-size: 23px;
+  color: #fff0f7;
+  line-height: 1.5;
+  text-shadow: 0 3px 12px #ff80b6;
+}
+
+.message p {
+  margin-top: 12px;
+  color: #ffe4ef;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.signature {
+  margin-top: 17px;
+  color: #ffe2a8;
+  font-style: italic;
+  font-size: 18px;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: rise 6s linear forwards;
+  z-index: 5;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 22px;
+  font-size: 12px;
+  color: #ffe1f0;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<main class="container">
+
+  <div class="top">A SPECIAL SURPRISE</div>
+
+  <h1>For Wiaam 💗</h1>
+
+  <p class="subtitle">
+    Someone prepared something special for you...
+  </p>
+
+  <div class="gift-scene" id="giftScene">
+
+    <div class="gift" id="gift">
+
+      <div class="gift-lid">
+        <div class="ribbon">🎀</div>
+      </div>
+
+      <div class="gift-base"></div>
+
+    </div>
+
+  </div>
+
+  <button class="open-button" id="openBtn" onclick="openGift()">
+    OPEN YOUR GIFT ✨
+  </button>
+
+  <section class="surprise" id="surprise">
+
+    <div class="teddy">🧸</div>
+    <div class="rose">🌹</div>
+
+    <div class="message">
+
+      <h2>
+        I LOVE YOU SO MUCH
+        <br>
+        WIAAM 😍
+      </h2>
+
+      <p>
+        I love you so muche wiam,and I would never
+         even think of loving anyone else,because 
+         I love you With all my heart.I promise you
+          that I will always stay WIth you and be by
+           your side okk.I LOOOOOOVE YOUUU WIAAM. 💗
+           
+           ZAKARIA.
+      </p>
+
+      <div class="signature">
+        A little gift, just for you ✨
+      </div>
+
+    </div>
+
+  </section>
+
+  <div class="footer">
+    MADE WITH ZAKARIA ♡
+  </div>
+
+</main>
+
+<script>
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 45; i++) {
+  const s = document.createElement("span");
+  s.className = "star";
+  s.textContent = "✦";
+  s.style.left = Math.random() * 100 + "%";
+  s.style.top = Math.random() * 100 + "%";
+  s.style.fontSize = (8 + Math.random() * 13) + "px";
+  s.style.animationDelay = Math.random() * 3 + "s";
+  stars.appendChild(s);
+}
+
+function openGift() {
+
+  const gift = document.getElementById("gift");
+  const surprise = document.getElementById("surprise");
+  const button = document.getElementById("openBtn");
+  const scene = document.getElementById("giftScene");
+
+  button.disabled = true;
+  button.textContent = "YOUR SURPRISE IS HERE 💗";
+
+  gift.classList.add("open");
+
+  setTimeout(() => {
+    scene.style.display = "none";
+    surprise.classList.add("show");
+    button.style.display = "none";
+    createHearts();
+  }, 1000);
+
+}
+
+function createHearts() {
+
+  const symbols = ["💗","💕","✨","🌸","💖","🦋"];
+
+  for (let i = 0; i < 35; i++) {
+
+    setTimeout(() => {
+
+      const item = document.createElement("div");
+      item.className = "floating";
+      item.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.fontSize = (18 + Math.random() * 22) + "px";
+
+      document.body.appendChild(item);
+
+      setTimeout(() => item.remove(), 6500);
+
+    }, i * 150);
+
+  }
+
+}
+
+</script>
+
+</body>
+</html>
